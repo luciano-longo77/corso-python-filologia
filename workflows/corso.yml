@@ -1,0 +1,24 @@
+# Verifica che le soluzioni di riferimento passino i test di ogni modulo.
+# Non controlla gli esercizi in corso: quelli restano rossi finché non sono fatti.
+name: Corso
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  soluzioni:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Le soluzioni passano i test
+        run: CORSO_SOLUZIONI=1 pytest
+      - name: Gli esercizi sono generati dalle soluzioni attuali
+        run: python strumenti/genera_esercizi.py --verifica
