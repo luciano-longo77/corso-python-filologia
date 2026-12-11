@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+testpaths = ["moduli"]
+# ogni modulo ha un proprio test_esercizi.py: l'import "importlib" evita conflitti di nome
+addopts = "--import-mode=importlib -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# negli esercizi gli import servono solo quando la funzione è scritta
+"moduli/*/esercizi.py" = ["F401"]
+# nei test scrivo encode("utf-8") per esteso: è più chiaro di un letterale b"..."
+"moduli/*/test_esercizi.py" = ["UP012"]
