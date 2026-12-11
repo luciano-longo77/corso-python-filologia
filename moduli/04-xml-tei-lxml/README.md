@@ -1,65 +1,64 @@
-# Settimana 5 · XML/TEI con lxml (il modulo centrale)
+# Settimana 5 · XML/TEI con lxml
 
-**Obiettivo:** a fine settimana capisco ogni riga delle mie guardie TEI e so
-scriverne una nuova: navigare l'albero, gestire i namespace, leggere e
-modificare testo e attributi, risolvere i puntatori, validare con RelaxNG e
-Schematron.
+È il modulo centrale del corso. Quasi tutto il Python dei tuoi repository lavora su
+file TEI con lxml: le guardie, `migrate.py`, `impact_index.py`. Il TEI lo conosci già;
+questa settimana impari come lo vede lxml, partendo da un disegno dell'albero, e alla
+fine scrivi da zero una guardia nuova.
 
-> Esercizi e test di questo modulo si preparano la settimana prima di cominciarlo.
-> Lavoreranno su piccoli file TEI di prova (pochi `<seg>`, un `<subst>`, un `<app>`),
-> ricavati dai miei.
+**Alla fine della settimana saprai:**
+- aprire un file TEI con lxml e muoverti nel suo albero, in giù, in su e fra fratelli;
+- gestire i namespace e `xml:id` senza cadere negli errori silenziosi che producono;
+- cercare elementi con `iter`, `findall` e XPath, e scegliere lo strumento giusto;
+- dire a chi appartiene ogni lettera di un contenuto misto (`.text` e `.tail`) e
+  costruire il testo di lettura di un `<seg>`;
+- modificare un albero senza perdere testo e scriverlo su file;
+- controllare i puntatori, validare con RelaxNG e Schematron, e scrivere una guardia
+  con i suoi test;
+- leggere riga per riga `whitespace_guard.py`, le correzioni F1–F5 di `migrate.py` e
+  `guardia_puntatori.py`.
 
-## G1 · L'albero e i namespace
+## Le lezioni
 
-**Lettura.** `etree.parse`, `getroot`, `.tag`, `.attrib`, `.get`, `.set`.
-Perché il tag di un elemento TEI è `{http://www.tei-c.org/ns/1.0}seg` (notazione
-di Clark) e perché `xml:id` si scrive `{http://www.w3.org/XML/1998/namespace}id`.
-Le funzioni di comodo `T()`, `q()`, `ln()` che ho riscritto in 22 file:
-[whitespace_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/scripts/whitespace_guard.py) (righe 32–34),
-[migrate.py](https://github.com/luciano-longo77/bertolucci-scartafacci-TEI-edition/blob/main/build/migrate.py) (righe 25–28).
+| Giorno | Lezione | Esercizi |
+|---|---|---|
+| 1 | [L'albero e i namespace](giorno-1.md) | `q`, `ln`, `xml_id`, `ana_dei_seg` |
+| 2 | [Cercare: `iter`, `findall`, XPath](giorno-2.md) | `local_iter`, `ana_tokens`, `letture_del_testimone`, `seg_of` |
+| 3 | [`.text` e `.tail`: dove sta il testo](giorno-3.md) | `testo_completo`, `testo_lettura`, `saldato_a_parola`, `spazi_spuri` |
+| 4 | [Modificare e serializzare](giorno-4.md) | `togli_attributo`, `normalizza_wit`, `rimuovi_conservando_tail`, `serializza` |
+| 5 | [Puntatori, validazione e una guardia nuova](giorno-5.md) | `puntatori_pendenti`, `valida_relaxng`, `valida_schematron`; mini-progetto `guardia_testimoni` e `main` |
 
-**Esercizi.** Dato un TEI di prova: contare i `<seg>`, elencare gli `xml:id`,
-leggere `@ana` di ciascun `<seg>`.
+## I file di prova
 
-## G2 · Cercare: `iter`, `findall`, XPath
+Nella cartella [`dati/`](dati/):
 
-**Lettura.** `root.iter(tag)`, `findall` con il dizionario dei namespace,
-`xpath("//tei:seg[@ana]", namespaces=NS)`; quando usare quale. I commenti e le
-istruzioni di elaborazione compaiono in `iter()`: da qui il controllo
-`isinstance(e.tag, str)` in `local_iter` di
-[impact_index.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/tools/impact_index.py) (riga 50).
+| File | Che cos'è |
+|---|---|
+| [`capitolo.xml`](dati/capitolo.xml) | un TEI piccolo, ricavato dal primo capitolo del *Castello*: `<listWit>`, tre `<seg>` con `xml:id` e `@ana`, un `<app>`, un `<subst>` dentro una parola, due `<pb>`, note con `@target` |
+| [`capitolo-rotto.xml`](dati/capitolo-rotto.xml) | lo stesso file rovinato apposta: ogni errore è annunciato da un commento `ERRORE` |
+| [`capitolo.rng`](dati/capitolo.rng) | un piccolo schema RelaxNG per questi file |
+| [`capitolo.sch`](dati/capitolo.sch) | un piccolo Schematron |
 
-**Esercizi.** Tutti i `<seg>` con un certo token in `@ana`; tutte le letture
-`<rdg>` di un testimone; il `<seg>` contenitore di un elemento (`seg_of`).
+Non modificarli: i test contano su di loro così come sono. Per fare prove, copiali.
 
-## G3 · `.text` e `.tail`: il punto in cui lxml è diverso da tutto il resto
+## Come si lavora
 
-**Lettura.** In lxml il testo che segue un elemento appartiene all'elemento
-(`.tail`), non al genitore. Disegnare su carta l'albero di
-`D<subst><del>e</del><add>i</add></subst>venne`. `itertext()` per il testo di
-lettura. È esattamente il ragionamento di
-[whitespace_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/scripts/whitespace_guard.py).
+1. Leggi la lezione del giorno **provando gli esempi** nell'interprete. Gli esempi
+   partono dalla cartella del modulo: prima di lanciare `python3`, fai
+   `cd moduli/04-xml-tei-lxml`.
+2. Scrivi gli esercizi in [`esercizi.py`](esercizi.py), al posto delle righe
+   `raise NotImplementedError("tocca a te")`. Le funzioni dei giorni successivi usano
+   quelle dei giorni precedenti: procedi in ordine.
+3. Lancia i test del giorno dalla cartella del corso, per esempio per il giorno 3:
 
-**Esercizi.** Ricostruire il testo di lettura di un `<seg>` scegliendo `<add>` e
-scartando `<del>`; ritrovare la corruzione «d e i venne» in un file rovinato apposta.
+   ```bash
+   pytest moduli/04-xml-tei-lxml -k g3
+   ```
 
-## G4 · Modificare e serializzare
+4. Ogni esercizio ha suggerimenti nascosti nella lezione: aprili solo se sei
+   bloccato. Le soluzioni complete sono in [`soluzioni.py`](soluzioni.py), da
+   guardare dopo aver finito o dopo 20 minuti bloccato.
+5. Scrivi una riga in [`DIARIO.md`](../../DIARIO.md).
 
-**Lettura.** `getparent().remove()`, `del el.attrib[...]`, `etree.SubElement`,
-`etree.tostring(..., encoding="unicode")`, `xml_declaration`, conservare i
-`.tail` quando si rimuove un elemento (errore classico). Le correzioni F1–F5 di
-[migrate.py](https://github.com/luciano-longo77/bertolucci-scartafacci-TEI-edition/blob/main/build/migrate.py).
-
-**Esercizi.** Togliere gli `@facs`; normalizzare `@wit`; rimuovere un `<pb>`
-senza perdere il testo che lo segue.
-
-## G5 · Puntatori e validazione
-
-**Lettura.** Risolvere `@target`, `@corresp`, `@wit` verso gli `xml:id` esistenti
-([guardia_puntatori.py](https://github.com/luciano-longo77/castello-dell-anima-edizione/blob/main/.github/workflows/guardia_puntatori.py));
-`etree.RelaxNG` e `lxml.isoschematron.Schematron`
-([impact_index.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/tools/impact_index.py), righe 108–121); `error_log`.
-
-**Mini-progetto.** Scrivere da zero una guardia nuova, per esempio «ogni
-`<rdg>` ha un `@wit` che punta a un `<witness>` dichiarato», con i test su un
-file buono e uno rotto.
+Le funzioni di comodo che scrivi qui (`q`, `ln`, `xml_id`, `local_iter`, `ana_tokens`,
+`seg_of`...) nella settimana 8 diventeranno il modulo condiviso `tei_utils`: per questo
+hanno nomi brevi e sempre uguali.

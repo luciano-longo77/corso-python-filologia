@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="capitolo.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<!-- Copia di capitolo.xml rovinata apposta: ogni errore è annunciato da un commento ERRORE. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="it">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Castello dell'anima, Libro I, cap. 1 (estratto di prova, versione rotta)</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>File di prova, non pubblicato.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <listWit>
+          <witness xml:id="txt-b0">Tb0, testo base</witness>
+          <witness xml:id="txt-c">Tc, testo finale</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="chapter" n="1" xml:id="cap-1">
+        <pb n="1r"/>
+        <p>
+          <!-- ERRORE 1: il rdg punta a un testimone che non esiste (txt-b9) -->
+          <seg xml:id="seg-p1" ana="#operation-delimitazione #impact-low">Povir'huomo, in <app><lem wit="#txt-c">quante</lem><rdg wit="#txt-b9"><subst><del>queste</del><add>quante</add></subst></rdg></app> miserie giace.</seg>
+          <!-- ERRORE 2: un editor ha riformattato il subst (spazi e a capo dentro la parola) -->
+          <!-- ERRORE 3: @ana senza la classe d'impatto -->
+          <seg xml:id="seg-p2" ana="#legittimazione-biblica #operation-precisatio">Come fa un Davide, che da guardar pecore d<subst>
+              <del>e</del>
+              <add>i</add>
+            </subst>venne re.</seg>
+          <!-- ERRORE 4: @wit del lem punta a un xml:id che esiste, ma non è un testimone -->
+          <!-- ERRORE 5: @wit del rdg senza il cancelletto -->
+          <seg xml:id="seg-p3" corresp="#seg-p1" ana="#operation-delimitazione #impact-low">Non v'è creatura in <pb n="1v"/>questa vita, che non combatta con le <app><lem wit="#cap-1">proprie</lem><rdg wit="txt-b0"/></app> passioni.</seg>
+          <!-- ERRORE 6: seg senza xml:id -->
+          <seg ana="#operation-delimitazione #impact-low">Fine del capitolo.</seg>
+        </p>
+      </div>
+    </body>
+    <back>
+      <div type="commento">
+        <note xml:id="n1" target="#seg-p1">Apertura del capitolo.</note>
+        <!-- ERRORE 7: il secondo puntatore non risolve (seg-p9 non esiste) -->
+        <note xml:id="n2" target="#seg-p2 #seg-p9">Esempio e generalizzazione.</note>
+      </div>
+    </back>
+  </text>
+</TEI>

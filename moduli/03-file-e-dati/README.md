@@ -1,59 +1,63 @@
 # Settimana 4 · File e dati tabellari
 
-**Obiettivo:** a fine settimana leggo e scrivo file di testo, CSV, JSON e xlsx
-con `pathlib`, senza lasciare file aperti e con output identici a ogni esecuzione.
+Questa settimana impari a leggere e scrivere i file di cui vivono i tuoi
+repository: testo, Markdown, CSV, JSON ed Excel. Il filo conduttore è uno
+solo: un file generato da uno script deve essere **identico** a ogni
+esecuzione, su ogni computer, perché i confronti di GitHub dicano la verità.
 
-> Esercizi e test di questo modulo si preparano la settimana prima di cominciarlo.
+**Alla fine della settimana saprai:**
+- gestire i percorsi con `pathlib` e tradurre il vecchio stile `os.path` dei
+  tuoi script;
+- aprire, leggere e scrivere file con `with open(...)`, governando codifica e
+  fine riga;
+- leggere e scrivere CSV con il modulo `csv`, anche con il punto e virgola e il
+  BOM di Excel;
+- salvare e rileggere JSON stabili, e leggere un xlsx con `openpyxl`;
+- scrivere uno strumento con la modalità `--verifica`, sul modello di
+  `xlsx_to_csv.py`.
 
-## G1 · `pathlib` al posto di `os.path`
+## Le lezioni
 
-**Lettura.** `Path`, `/` per unire percorsi, `.name`, `.stem`, `.suffix`,
-`.parent`, `.exists()`, `.glob()` e `.rglob()`, `Path(__file__).resolve().parent`.
-Oggi i miei script usano `os.path` in 12 file e `pathlib` in 3: confronta
-[cli.py](https://github.com/luciano-longo77/manink-manoscritti/blob/main/src/manink/cli.py) (os.path) con
-[xlsx_to_csv.py](https://github.com/luciano-longo77/AI-assisted-transcription-protocol/blob/main/Archive/scripts/xlsx_to_csv.py) (pathlib).
+| Giorno | Lezione | Esercizi |
+|---|---|---|
+| 1 | [`pathlib` al posto di `os.path`](giorno-1.md) | `parametri_esempio`, `con_estensione`, `file_tei`, `xml_nell_albero` |
+| 2 | [Leggere e scrivere testo](giorno-2.md) | `conta`, `tabella_markdown`, `compila_modello`, `scrivi_testo` |
+| 3 | [CSV](giorno-3.md) | `leggi_bande`, `bande_non_valide`, `conta_per_campo`, `rendi_csv` |
+| 4 | [JSON e xlsx](giorno-4.md) | `salva_parametri`, `carica_parametri`, `celle_fuori_vocabolario` |
+| 5 | [Output riproducibili e modalità «verifica»](giorno-5.md) | mini-progetto: `csv_conteggi`, `scrivi_se_cambiato`, `riallinea`, `main` |
 
-**Esercizi.** Riscrivere con `pathlib` tre funzioni prese da `cli.py` e
-`guardia_nfc.py`; trovare tutti gli `.xml` di una cartella di prova.
+## I file di prova
 
-## G2 · Leggere e scrivere testo
+Nella cartella [`dati/`](dati/) ci sono i file che usano le lezioni e i test:
 
-**Lettura.** `read_text`/`write_text` con `encoding="utf-8"` sempre esplicito;
-`with open(...) as f` e perché chiude il file anche in caso di errore; `newline`
-e i fine riga Windows.
+- `testo-prova.txt`: poche righe di testo per contare righe e parole;
+- `modello-rapporto.md`: un modello di rapporto con i segnaposto `{{...}}`;
+- `bande.csv`: una tabella `id;banda_N;banda_A` come quella di
+  `impact_index.py --bands`, con il BOM e qualche errore messo apposta;
+- `log_errori.csv`: le prime righe di `LOG_ERRORI.csv` del protocollo di
+  trascrizione (alcune colonne), più una riga di prova;
+- `guardia.config.json`: la configurazione della guardia dell'apparato di MC-2.
 
-**Esercizi.** Contare righe e parole di un file; scrivere un rapporto Markdown
-come fanno [gen_data_dictionary.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/tools/gen_data_dictionary.py) e
-[estrattore_interventi.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/tools/estrattore_interventi.py).
-Nota: `gen_data_dictionary.py` tiene il testo del rapporto in costanti
-lunghissime. Discutere l'alternativa di un modello in un file a parte.
+Non modificarli: i test contano su di loro. Per le tue prove le lezioni usano
+una cartella `prove/` nella radice del corso, che crei il primo giorno e
+cancelli l'ultimo.
 
-## G3 · CSV
+## Come si lavora
 
-**Lettura.** `csv.reader`, `csv.DictReader`, `csv.writer`, `QUOTE_MINIMAL`,
-`lineterminator="\n"`, il punto e virgola come separatore (`delimiter=";"`).
+1. Leggi la lezione del giorno **provando gli esempi** nell'interprete,
+   lanciato dalla cartella del corso.
+2. Scrivi gli esercizi in [`esercizi.py`](esercizi.py), al posto delle righe
+   `raise NotImplementedError("tocca a te")`.
+3. Lancia i test del giorno, per esempio per il giorno 3:
 
-**Esercizi.** Leggere una tabella `id;banda_N;banda_A` come quella di
-`impact_index.py --bands`; validarne i valori contro il vocabolario; riscrivere
-`rendi_csv` di `xlsx_to_csv.py`.
+   ```bash
+   pytest moduli/03-file-e-dati -k g3
+   ```
 
-## G4 · JSON e xlsx
+4. Ogni esercizio ha suggerimenti nascosti nella lezione: aprili solo se sei
+   bloccato. Le soluzioni complete sono in [`soluzioni.py`](soluzioni.py), da
+   guardare dopo aver finito o dopo 20 minuti bloccato.
+5. Scrivi una riga in [`DIARIO.md`](../../DIARIO.md).
 
-**Lettura.** `json.load`/`json.dump` con `ensure_ascii=False`, `indent=2`,
-`sort_keys=True` (per diff leggibili). `openpyxl.load_workbook(..., data_only=True)`,
-fogli, righe, menu a tendina (validazioni) che `openpyxl` legge ma non applica.
-
-**Esercizi.** Salvare e rileggere i parametri di un'analisi come fa
-`analisi.json` di manink; leggere un xlsx di prova e trovare le celle fuori
-vocabolario.
-
-## G5 · Output riproducibili
-
-**Lettura.** Perché i miei derivati devono essere «byte-identici»: ordinare
-sempre (`sorted`), date in ISO, numeri formattati, nessun dato dipendente
-dalla macchina. La modalità `--verifica` di `xlsx_to_csv.py`: confrontare il
-nuovo con il vecchio prima di scrivere.
-
-**Mini-progetto.** Una funzione `scrivi_se_cambiato(percorso, testo)` che
-restituisce `"scritto"`, `"allineato"` o `"da riallineare"` (in modalità
-verifica), con i test.
+Il mini-progetto del giorno 5 riusa due funzioni del giorno 3
+(`conta_per_campo` e `rendi_csv`): finiscile prima di cominciarlo.

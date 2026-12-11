@@ -28,43 +28,69 @@ modificare con sicurezza** il codice che già c'è, anche quello scritto con l'A
 
 ## Il piano
 
-| Sett. | Modulo | Stato |
+| Sett. | Modulo | Argomento |
 |---|---|---|
-| 1 | [00 · Ambiente](moduli/00-ambiente/) | pronto |
-| 2 | [01 · Fondamenti](moduli/01-fondamenti/) | pronto |
-| 3 | [02 · Testo e Unicode](moduli/02-testo-unicode/) | pronto |
-| 4 | [03 · File e dati tabellari](moduli/03-file-e-dati/) | piano giornaliero |
-| 5 | [04 · XML/TEI con lxml](moduli/04-xml-tei-lxml/) (il modulo centrale) | piano giornaliero |
-| 6 | [05 · Lo script come strumento](moduli/05-script-come-strumento/) | piano giornaliero |
-| 7 | [06 · Automazione con GitHub Actions](moduli/06-automazione/) | piano giornaliero |
-| 8 | [07 · Dagli script al pacchetto](moduli/07-dagli-script-al-pacchetto/) | piano giornaliero |
-| 9 | [08 · Verificare il codice](moduli/08-verificare/) | piano giornaliero |
-| 10 | [09 · Calcolo e immagini](moduli/09-calcolo-e-immagini/) (facoltativo) | piano giornaliero |
+| 1 | [00 · Ambiente](moduli/00-ambiente/) | terminale, interprete, ambiente virtuale, primo script, git |
+| 2 | [01 · Fondamenti](moduli/01-fondamenti/) | stringhe, liste, dizionari, insiemi, funzioni, comprehension |
+| 3 | [02 · Testo e Unicode](moduli/02-testo-unicode/) | NFC/NFD, codifiche e BOM, spazi speciali, espressioni regolari |
+| 4 | [03 · File e dati tabellari](moduli/03-file-e-dati/) | pathlib, file di testo, CSV, JSON, Excel, output riproducibili |
+| 5 | [04 · XML/TEI con lxml](moduli/04-xml-tei-lxml/) | l'albero, namespace, text e tail, modifiche, puntatori, validazione |
+| 6 | [05 · Lo script come strumento](moduli/05-script-come-strumento/) | argparse, sottocomandi, codici d'uscita, eccezioni, il modello «guardia» |
+| 7 | [06 · Automazione](moduli/06-automazione/) | GitHub Actions: workflow, eventi, Python in CI, rapporti |
+| 8 | [07 · Dagli script al pacchetto](moduli/07-dagli-script-al-pacchetto/) | moduli e import, `tei_utils`, classi e dataclass, TOML, pyproject |
+| 9 | [08 · Verificare il codice](moduli/08-verificare/) | pytest, fixture, dati di prova, regressione, rivedere il codice dell'AI |
+| 10 | [09 · Calcolo e immagini](moduli/09-calcolo-e-immagini/) (facoltativo) | Counter, sensibilità, grafi, numpy, immagini in manink |
 
-I moduli «pronti» hanno esercizi e test. Per gli altri c'è il piano giorno per
-giorno; esercizi e test si preparano la settimana prima di cominciarli.
+Ogni giorno ha una lezione completa (`giorno-1.md` … `giorno-5.md`): spiegazioni,
+esempi da provare, il collegamento con il tuo codice, esercizi guidati con
+suggerimenti e domande di verifica. Ogni settimana usa solo ciò che è stato
+spiegato nelle settimane precedenti: vanno fatte in ordine.
+
+## Seguire le lezioni dalla pagina del corso
+
+Tutte le lezioni sono raccolte in una sola pagina, [index.html](index.html), con
+l'indice delle settimane, il segno di spunta per le lezioni completate e la
+**lettura ad alta voce**: il pulsante «▶ Ascolta» legge la lezione con la voce
+italiana del tuo computer o telefono, evidenziando il paragrafo che sta leggendo.
+Durante l'ascolto, un clic su un paragrafo riparte da lì. I blocchi di codice non
+vengono letti (la voce avvisa di guardarli sullo schermo) e nemmeno i suggerimenti
+nascosti degli esercizi.
+
+Due modi per aprirla:
+
+- **dal computer:** doppio clic su `index.html` nella cartella del corso. Funziona
+  anche senza internet;
+- **da qualsiasi dispositivo, telefono compreso:** attiva GitHub Pages una volta
+  sola. Nel repository su GitHub: **Settings → Pages**, alla voce *Build and
+  deployment* scegli **Deploy from a branch**, poi **main** e **/ (root)**, e
+  **Save**. Dopo un paio di minuti la pagina è a
+  `https://luciano-longo77.github.io/corso-python-filologia/`.
+
+La qualità della voce dipende dal dispositivo. Su Mac conviene scaricare una
+voce italiana migliore: **Impostazioni di Sistema → Accessibilità → Contenuti
+letti ad alta voce → Voce di sistema → Gestisci voci**, e scegliere per esempio
+«Federica» o «Alice» in versione *Premium* o *Avanzata*. Su Windows le voci si
+aggiungono da **Impostazioni → Ora e lingua → Voce**. Nella pagina, il menu
+accanto alla velocità permette di scegliere la voce (dietro il pulsante ⚙ sul
+telefono).
+
+Il segno di spunta delle lezioni completate resta salvato nel browser che usi.
+
+Dopo aver modificato una lezione, la pagina si rigenera con
+`python3 strumenti/costruisci_pagina.py` (servono `pip install markdown-it-py pygments`).
 
 ## Come funziona una giornata (60 minuti)
 
-1. **15' · Lettura.** Il paragrafo del giorno nel README del modulo, più il file
-   reale indicato (su GitHub o nel clone locale).
-2. **35' · Esercizi.** Si scrivono in `esercizi.py`, al posto di
+1. **25' · Lezione.** Si legge la lezione del giorno provando gli esempi.
+2. **30' · Esercizi.** Si scrivono in `esercizi.py`, al posto di
    `raise NotImplementedError`. Ogni giorno ha i suoi test.
-3. **10' · Diario.** Una riga in [DIARIO.md](DIARIO.md): cosa ho capito, cosa no.
+3. **5' · Diario.** Una riga in [DIARIO.md](DIARIO.md): cosa ho capito, cosa no.
 
-## Preparazione (una volta sola)
+Si comincia da [Settimana 1 · Giorno 1](moduli/00-ambiente/giorno-1.md).
 
-```bash
-python3 -m venv .venv
-```
+## Preparazione
 
-```bash
-source .venv/bin/activate
-```
-
-```bash
-pip install -r requirements.txt
-```
+È spiegata passo per passo nella lezione del primo giorno.
 
 ## Lanciare i test
 

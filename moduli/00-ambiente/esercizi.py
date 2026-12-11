@@ -7,41 +7,60 @@ from pathlib import Path
 # ---------------------------------------------------------------- G1
 
 
+def saluto(nome: str) -> str:
+    """Restituisce "Ciao, " seguito dal nome e da un punto esclamativo.
+
+    saluto("Teresa") -> "Ciao, Teresa!"
+    """
+    raise NotImplementedError("tocca a te")
+
+
 def versione_ok(versione: tuple, minima: tuple = (3, 11)) -> bool:
     """Vero se `versione` è almeno `minima`.
 
-    >>> versione_ok((3, 12, 1))
-    True
-    >>> versione_ok((3, 10, 9))
-    False
+    versione_ok((3, 12, 1)) -> True
+    versione_ok((3, 10, 9)) -> False
     """
     raise NotImplementedError("tocca a te")
 
 
 def versione_testo(versione: tuple) -> str:
-    """Rende una versione come testo con i punti: (3, 12, 1) -> "3.12.1"."""
+    """Rende una versione di tre numeri come testo con i punti.
+
+    versione_testo((3, 12, 1)) -> "3.12.1"
+    """
     raise NotImplementedError("tocca a te")
 
 
 # ---------------------------------------------------------------- G2
 
 
-def leggi_requisiti(testo: str) -> dict:
-    """Legge un requirements.txt e restituisce {libreria: vincolo}.
+def pulisci_riga(riga: str) -> str:
+    """Toglie da una riga di requirements.txt il commento (da "#" in poi)
+    e gli spazi all'inizio e alla fine.
 
-    Si ignorano righe vuote e commenti (anche quelli in fondo a una riga).
-    Il vincolo è tutto ciò che segue il nome ("==6.1.3", ">=1.24"), oppure ""
-    se non c'è. I nomi si scrivono in minuscolo.
-
-    >>> leggi_requisiti("lxml==6.1.3  # fissata\\n# commento\\nnumpy>=1.24\\npytest")
-    {'lxml': '==6.1.3', 'numpy': '>=1.24', 'pytest': ''}
+    pulisci_riga("lxml==6.1.3   # fissata") -> "lxml==6.1.3"
+    pulisci_riga("# solo commento") -> ""
     """
     raise NotImplementedError("tocca a te")
 
 
-def fissati(requisiti: dict) -> list:
-    """Le librerie con versione fissata esattamente (vincolo che comincia con "=="),
-    in ordine alfabetico."""
+def separa(riga: str) -> tuple:
+    """Separa il nome della libreria dal vincolo di versione.
+
+    Si considerano solo i vincoli "==" e ">=". Il nome va in minuscolo.
+    separa("lxml==6.1.3") -> ("lxml", "==6.1.3")
+    separa("numpy>=1.24") -> ("numpy", ">=1.24")
+    separa("Pytest")      -> ("pytest", "")
+    """
+    raise NotImplementedError("tocca a te")
+
+
+def leggi_requisiti(testo: str) -> dict:
+    """Legge il testo di un requirements.txt e restituisce {libreria: vincolo}.
+
+    Righe vuote e commenti si ignorano. Usa pulisci_riga e separa.
+    """
     raise NotImplementedError("tocca a te")
 
 
@@ -72,8 +91,8 @@ def nome_modulo(percorso: str) -> str:
     raise NotImplementedError("tocca a te")
 
 
-def script_python(percorsi: list) -> list:
-    """Fra i percorsi, solo quelli che finiscono in .py, ordinati e senza duplicati."""
+def e_script_python(percorso: str) -> bool:
+    """Vero se il percorso indica un file Python (finisce in ".py")."""
     raise NotImplementedError("tocca a te")
 
 

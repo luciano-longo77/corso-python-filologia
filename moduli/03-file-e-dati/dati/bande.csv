@@ -1,0 +1,8 @@
+﻿# id;banda_N;banda_A  (tabella dell'annotatore per impact_index.py --bands)
+seg-1-01;alta;media
+seg-1-02; Critica ;Alta
+seg-1-03;media;bassa
+
+seg-1-04;altissima;media
+seg-1-05;bassa
+seg-1-06;bassa;massima

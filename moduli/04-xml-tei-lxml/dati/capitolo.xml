@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="capitolo.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="it">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Castello dell'anima, Libro I, cap. 1 (estratto di prova per il corso)</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>File di prova, non pubblicato.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <listWit>
+          <witness xml:id="txt-b0">Tb0, testo base</witness>
+          <witness xml:id="txt-c">Tc, testo finale</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="chapter" n="1" xml:id="cap-1">
+        <pb n="1r"/>
+        <p>
+          <!-- P1 apertura: miseria dell'uomo -->
+          <seg xml:id="seg-p1" ana="#operation-delimitazione #impact-low">Povir'huomo, in <app><lem wit="#txt-c">quante</lem><rdg wit="#txt-b0"><subst><del>queste</del><add>quante</add></subst></rdg></app> miserie giace.</seg>
+          <!-- P2 esempio biblico -->
+          <seg xml:id="seg-p2" ana="#legittimazione-biblica #operation-precisatio #impact-medium">Come fa un Davide, che da guardar pecore d<subst><del>e</del><add>i</add></subst>venne re.</seg>
+          <!-- P3 i fanciulli -->
+          <seg xml:id="seg-p3" corresp="#seg-p1" ana="#operation-delimitazione #impact-low">Non v'è creatura in <pb n="1v"/>questa vita, che non combatta con le <app><lem wit="#txt-c">proprie</lem><rdg wit="#txt-b0"/></app> passioni.</seg>
+        </p>
+      </div>
+    </body>
+    <back>
+      <div type="commento">
+        <note xml:id="n1" target="#seg-p1">Apertura del capitolo.</note>
+        <note xml:id="n2" target="#seg-p2 #seg-p3">Esempio e generalizzazione.</note>
+      </div>
+    </back>
+  </text>
+</TEI>

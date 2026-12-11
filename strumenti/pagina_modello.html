@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corso Python per la filologia digitale</title>
+<style>
+:root {
+  --fondo: #fbfaf7; --carta: #ffffff; --testo: #1f2328; --tenue: #5b6470;
+  --bordo: #e3e0d8; --accento: #7b2d3b; --accento-chiaro: #f6eaec;
+  --codice-fondo: #f5f3ee; --evidenzia: #fff3c4; --fatto: #2f7d4f;
+  --lato: 300px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #16181c; --carta: #1d2026; --testo: #e6e6e6; --tenue: #a0a7b2;
+    --bordo: #30343c; --accento: #e48a9a; --accento-chiaro: #3a252a;
+    --codice-fondo: #23272e; --evidenzia: #4a4120; --fatto: #6cc58f;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 110px; }
+body { margin: 0; background: var(--fondo); color: var(--testo);
+  font: 17px/1.65 Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+body.grande { font-size: 19px; }
+body.grandissimo { font-size: 21px; }
+a { color: var(--accento); }
+a.bottone { text-decoration: none; display: inline-block; }
+button, select, input { font: inherit; font-family: system-ui, sans-serif; font-size: 14px; }
+
+/* barra in alto */
+#barra { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; background: var(--carta); border-bottom: 1px solid var(--bordo);
+  font-family: system-ui, sans-serif; font-size: 14px; flex-wrap: wrap; }
+#barra .titolo { font-weight: 600; margin-right: auto; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 40vw; }
+.bottone { border: 1px solid var(--bordo); background: var(--carta); color: var(--testo);
+  border-radius: 8px; padding: 6px 10px; cursor: pointer; line-height: 1.2; }
+.bottone:hover { border-color: var(--accento); }
+.bottone.primario { background: var(--accento); border-color: var(--accento); color: #fff; }
+.bottone[disabled] { opacity: .45; cursor: default; }
+#apri-indice { display: none; }
+
+/* audio */
+#audio, #impostazioni { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#b-impostazioni { display: none; }
+#impostazioni select { border: 1px solid var(--bordo); border-radius: 8px; padding: 5px; background: var(--carta);
+  color: var(--testo); max-width: 190px; }
+#stato-audio { color: var(--tenue); font-size: 13px; min-width: 70px; }
+
+/* struttura */
+#struttura { display: flex; }
+#lato { width: var(--lato); flex: none; height: calc(100vh - var(--alto-barra, 53px)); position: sticky; top: var(--alto-barra, 53px);
+  overflow-y: auto; border-right: 1px solid var(--bordo); background: var(--carta);
+  font-family: system-ui, sans-serif; font-size: 14px; padding: 12px 0 40px; }
+#lato .home { display: block; padding: 6px 18px 12px; font-weight: 600; text-decoration: none; }
+#lato details { border-top: 1px solid var(--bordo); }
+#lato summary { padding: 10px 18px; cursor: pointer; font-weight: 600; list-style: none; }
+#lato summary::-webkit-details-marker { display: none; }
+#lato summary::before { content: "▸ "; color: var(--tenue); }
+#lato details[open] summary::before { content: "▾ "; }
+#lato summary .avanzamento { float: right; color: var(--tenue); font-weight: 400; }
+#lato a.voce { display: block; padding: 6px 18px 6px 34px; color: var(--testo); text-decoration: none; }
+#lato a.voce:hover { background: var(--accento-chiaro); }
+#lato a.voce.attiva { background: var(--accento-chiaro); border-left: 3px solid var(--accento);
+  padding-left: 31px; }
+#lato a.voce.fatta::after { content: " ✓"; color: var(--fatto); font-weight: 700; }
+#principale { flex: 1; min-width: 0; padding: 28px 22px 120px; }
+#contenuto { max-width: 760px; margin: 0 auto; }
+
+/* testo delle lezioni */
+#contenuto h1 { font-size: 1.75em; line-height: 1.25; margin: .2em 0 .8em; }
+#contenuto h2 { font-size: 1.3em; margin: 2em 0 .6em; padding-top: .6em; border-top: 1px solid var(--bordo); }
+#contenuto h3 { font-size: 1.1em; margin: 1.6em 0 .5em; }
+#contenuto p, #contenuto li { hyphens: auto; }
+#contenuto code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em;
+  background: var(--codice-fondo); padding: .1em .35em; border-radius: 4px; }
+#contenuto pre { position: relative; background: var(--codice-fondo); border: 1px solid var(--bordo);
+  border-radius: 8px; padding: 12px 14px; overflow-x: auto; line-height: 1.45; }
+#contenuto pre code { background: none; padding: 0; font-size: .84em; }
+#contenuto .copia { position: absolute; top: 6px; right: 6px; font-size: 12px; padding: 3px 8px;
+  opacity: 0; transition: opacity .15s; }
+#contenuto pre:hover .copia, #contenuto .copia:focus { opacity: 1; }
+#contenuto blockquote { margin: 1.2em 0; padding: .6em 1em; border-left: 4px solid var(--accento);
+  background: var(--accento-chiaro); border-radius: 0 8px 8px 0; }
+#contenuto blockquote p { margin: .4em 0; }
+#contenuto table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .92em;
+  display: block; overflow-x: auto; }
+#contenuto th, #contenuto td { border: 1px solid var(--bordo); padding: 6px 10px; text-align: left; vertical-align: top; }
+#contenuto th { background: var(--codice-fondo); }
+#contenuto details { border: 1px solid var(--bordo); border-radius: 8px; padding: .4em .9em; margin: 1em 0;
+  background: var(--carta); }
+#contenuto details summary { cursor: pointer; font-family: system-ui, sans-serif; font-size: .9em;
+  color: var(--accento); font-weight: 600; }
+#contenuto img { max-width: 100%; }
+.letto { background: var(--evidenzia) !important; border-radius: 4px; box-shadow: 0 0 0 4px var(--evidenzia); }
+body.ascolto #contenuto [data-leggi] { cursor: pointer; }
+
+/* piede della lezione */
+#piede { max-width: 760px; margin: 50px auto 0; padding-top: 18px; border-top: 1px solid var(--bordo);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: system-ui, sans-serif; }
+#piede .spazio { flex: 1; }
+#piede label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 15px; }
+#piede input { width: 18px; height: 18px; accent-color: var(--fatto); }
+
+.avviso { font-family: system-ui, sans-serif; font-size: 14px; color: var(--tenue); }
+.schede { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 1.2em 0; }
+.scheda { border: 1px solid var(--bordo); background: var(--carta); border-radius: 10px; padding: 12px 14px;
+  text-decoration: none; color: var(--testo); font-family: system-ui, sans-serif; font-size: 14px; }
+.scheda:hover { border-color: var(--accento); }
+.scheda b { display: block; color: var(--accento); margin-bottom: 4px; }
+.scheda .barra-avanz { height: 6px; border-radius: 3px; background: var(--bordo); margin-top: 8px; overflow: hidden; }
+.scheda .barra-avanz span { display: block; height: 100%; background: var(--fatto); }
+
+@media (max-width: 900px) {
+  #apri-indice, #b-impostazioni { display: inline-block; }
+  #barra .titolo { flex: 1; max-width: none; }
+  #impostazioni { display: none; width: 100%; }
+  body.imp-aperte #impostazioni { display: flex; }
+  #lato { position: fixed; top: var(--alto-barra, 53px); left: 0; z-index: 30; height: calc(100vh - var(--alto-barra, 53px)); transform: translateX(-100%);
+    transition: transform .2s; box-shadow: 0 0 30px rgba(0,0,0,.25); }
+  body.indice-aperto #lato { transform: none; }
+  #principale { padding: 20px 16px 120px; }
+}
+@media print { #barra, #lato, #piede { display: none; } #principale { padding: 0; } }
+/*__PYGMENTS__*/
+</style>
+</head>
+<body>
+<div id="barra">
+  <button class="bottone" id="apri-indice" title="Indice delle lezioni">☰</button>
+  <span class="titolo" id="titolo-barra">Corso Python per la filologia digitale</span>
+  <button class="bottone" id="b-impostazioni" title="Velocità, voce e dimensione del testo">⚙</button>
+  <span id="audio">
+    <button class="bottone primario" id="b-ascolta" title="Ascolta la lezione (tasto A)">▶ Ascolta</button>
+    <button class="bottone" id="b-indietro" title="Paragrafo precedente">⏮</button>
+    <button class="bottone" id="b-avanti" title="Paragrafo successivo">⏭</button>
+    <button class="bottone" id="b-stop" title="Ferma">⏹</button>
+    <span id="stato-audio"></span>
+  </span>
+  <span id="impostazioni">
+    <select id="velocita" title="Velocità di lettura">
+      <option value="0.8">0,8×</option><option value="0.9">0,9×</option>
+      <option value="1" selected>1×</option><option value="1.1">1,1×</option>
+      <option value="1.25">1,25×</option><option value="1.5">1,5×</option>
+    </select>
+    <select id="voce" title="Voce"></select>
+    <button class="bottone" id="b-carattere" title="Dimensione del testo">A±</button>
+  </span>
+</div>
+<div id="struttura">
+  <nav id="lato"></nav>
+  <main id="principale">
+    <article id="contenuto"></article>
+    <div id="piede"></div>
+  </main>
+</div>
+
+<script type="application/json" id="dati">/*__DATI__*/</script>
+<script>
+(function () {
+  "use strict";
+  const DATI = JSON.parse(document.getElementById("dati").textContent);
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const contenuto = $("#contenuto"), piede = $("#piede"), lato = $("#lato");
+
+  /* ---------- memoria locale (avanzamento, preferenze) ---------- */
+  const MEM = "corso-python-filologia:";
+  const leggiMem = (k, d) => { try { const v = localStorage.getItem(MEM + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const scriviMem = (k, v) => { try { localStorage.setItem(MEM + k, JSON.stringify(v)); } catch (e) {} };
+  let fatte = leggiMem("fatte", {});
+
+  /* ---------- indice laterale ---------- */
+  const elenco = [];   // tutte le lezioni in ordine, per «precedente/successiva»
+  DATI.moduli.forEach(m => m.giorni.forEach(g => elenco.push({ m, g, id: m.id + "/" + g.id })));
+
+  function costruisciLato() {
+    let h = '<a class="home" href="#">Corso Python · inizio</a>';
+    DATI.moduli.forEach(m => {
+      const n = m.giorni.filter(g => fatte[m.id + "/" + g.id]).length;
+      h += `<details data-modulo="${m.id}"><summary>Settimana ${m.settimana} · ${m.titolo}` +
+           `<span class="avanzamento">${n}/${m.giorni.length}</span></summary>`;
+      h += `<a class="voce" href="#${m.id}" data-id="${m.id}">Presentazione della settimana</a>`;
+      m.giorni.forEach(g => {
+        const id = m.id + "/" + g.id;
+        h += `<a class="voce${fatte[id] ? " fatta" : ""}" href="#${id}" data-id="${id}">${g.breve}</a>`;
+      });
+      h += "</details>";
+    });
+    lato.innerHTML = h;
+  }
+
+  /* ---------- pagine ---------- */
+  function paginaHome() {
+    let schede = '<div class="schede">';
+    DATI.moduli.forEach(m => {
+      const n = m.giorni.filter(g => fatte[m.id + "/" + g.id]).length;
+      schede += `<a class="scheda" href="#${m.id}"><b>Settimana ${m.settimana}</b>${m.titolo}` +
+        `<div class="barra-avanz"><span style="width:${100 * n / m.giorni.length}%"></span></div></a>`;
+    });
+    schede += "</div>";
+    const ultima = leggiMem("ultima", null);
+    const riprendi = ultima && trova(ultima)
+      ? `<p><a class="bottone primario" href="#${ultima}">Riprendi da: ${trova(ultima).g.titolo}</a></p>` : "";
+    return { titolo: "Corso Python per la filologia digitale",
+      html: riprendi + schede + DATI.home +
+        `<p class="avviso">Il tuo avanzamento resta salvato in questo browser. Su un altro dispositivo riparte da zero.</p>` };
+  }
+  function trova(id) { return elenco.find(x => x.id === id); }
+
+  function mostra() {
+    fermaAudio();
+    const id = decodeURIComponent(location.hash.slice(1));
+    let pagina, voce = null;
+    if (!id) pagina = paginaHome();
+    else if (trova(id)) { voce = trova(id); pagina = { titolo: voce.g.titolo, html: voce.g.html }; }
+    else {
+      const m = DATI.moduli.find(x => x.id === id);
+      pagina = m ? { titolo: `Settimana ${m.settimana} · ${m.titolo}`, html: m.indice }
+                 : paginaHome();
+    }
+    contenuto.innerHTML = pagina.html;
+    $("#titolo-barra").textContent = pagina.titolo;
+    document.title = pagina.titolo + " · Corso Python";
+    preparaCodice();
+    preparaLettura();
+    // piede: completata, precedente, successiva
+    if (voce) {
+      scriviMem("ultima", voce.id);
+      const i = elenco.indexOf(voce), prec = elenco[i - 1], succ = elenco[i + 1];
+      piede.innerHTML =
+        `<label><input type="checkbox" id="fatta" ${fatte[voce.id] ? "checked" : ""}> Lezione completata</label>` +
+        `<span class="spazio"></span>` +
+        (prec ? `<a class="bottone" href="#${prec.id}">← ${prec.g.breve}</a>` : "") +
+        (succ ? `<a class="bottone primario" href="#${succ.id}">${succ.g.breve} →</a>` : "");
+      $("#fatta").addEventListener("change", e => {
+        if (e.target.checked) fatte[voce.id] = true; else delete fatte[voce.id];
+        scriviMem("fatte", fatte); costruisciLato(); evidenziaLato(id);
+      });
+    } else piede.innerHTML = "";
+    evidenziaLato(id);
+    document.body.classList.remove("indice-aperto");
+    window.scrollTo(0, 0);
+  }
+
+  function evidenziaLato(id) {
+    $$("#lato a.voce").forEach(a => a.classList.toggle("attiva", a.dataset.id === id));
+    const mod = id.split("/")[0];
+    $$("#lato details").forEach(d => { if (d.dataset.modulo === mod) d.open = true; });
+    const att = $("#lato a.attiva");
+    if (att) att.scrollIntoView({ block: "nearest" });
+  }
+
+  function preparaCodice() {
+    $$("pre", contenuto).forEach(pre => {
+      const b = document.createElement("button");
+      b.className = "bottone copia"; b.textContent = "Copia";
+      b.addEventListener("click", () => {
+        const t = pre.querySelector("code").innerText;
+        navigator.clipboard.writeText(t).then(() => { b.textContent = "Copiato"; setTimeout(() => b.textContent = "Copia", 1500); });
+      });
+      pre.appendChild(b);
+    });
+    $$("a[href^='http']", contenuto).forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  /* ---------- lettura ad alta voce ---------- */
+  const sintesi = window.speechSynthesis;
+  let blocchi = [], indice = 0, attivo = false, inPausa = false, voci = [], giro = 0;
+  function annulla() { giro++; if (sintesi) sintesi.cancel(); }
+
+  function testoDi(el) {
+    if (el.tagName === "PRE") {
+      const c = el.querySelector("code"); const righe = c ? c.innerText.trim().split("\n").length : 1;
+      return righe > 1 ? `Segue un esempio di codice di ${righe} righe: guardalo sullo schermo.` : "Segue un esempio di codice: guardalo sullo schermo.";
+    }
+    if (el.tagName === "TABLE") return "Segue una tabella: guardala sullo schermo.";
+    const copia = el.cloneNode(true);
+    copia.querySelectorAll("details, .copia").forEach(x => x.remove());
+    let t = copia.innerText || "";
+    return t.replace(/\s+/g, " ")
+            .replace(/→/g, " diventa ").replace(/×/g, " per ").replace(/≥/g, " maggiore o uguale a ")
+            .replace(/≤/g, " minore o uguale a ").replace(/\s*·\s*/g, ", ").trim();
+  }
+
+  function preparaLettura() {
+    blocchi = $$("h1, h2, h3, h4, p, li, pre, table", contenuto).filter(el => {
+      if (el.closest("details")) return false;                 // i suggerimenti nascosti non si leggono
+      if (el.tagName === "P" && el.closest("li")) return false; // il paragrafo dentro un elemento di lista
+      if (el.tagName === "LI" && el.querySelector("p, li")) return false;
+      if (el.closest("table") && el.tagName !== "TABLE") return false;
+      return testoDi(el).length > 0;
+    });
+    blocchi.forEach((el, i) => { el.dataset.leggi = i; });
+    indice = 0;
+  }
+
+  function spezza(t) {   // frasi brevi: alcuni browser interrompono le letture lunghe
+    const pezzi = t.split(/(?<=[.!?;:])\s+/).map(x => x + " ");
+    const out = []; let cur = "";
+    pezzi.forEach(p => { if ((cur + p).length > 220 && cur) { out.push(cur); cur = p; } else cur += p; });
+    if (cur.trim()) out.push(cur);
+    return out;
+  }
+
+  function scegliVoce() {
+    voci = sintesi ? sintesi.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("it")) : [];
+    const sel = $("#voce"); const salvata = leggiMem("voce", "");
+    sel.innerHTML = voci.length ? voci.map((v, i) => `<option value="${i}">${v.name}</option>`).join("")
+                                : '<option value="">voce predefinita</option>';
+    const i = voci.findIndex(v => v.name === salvata);
+    if (i >= 0) sel.value = i;
+    else { const migliore = voci.findIndex(v => /premium|enhanced|natural|neural|online|google/i.test(v.name)); if (migliore >= 0) sel.value = migliore; }
+  }
+
+  function leggiBlocco() {
+    $$(".letto", contenuto).forEach(x => x.classList.remove("letto"));
+    if (!attivo || indice >= blocchi.length) { fermaAudio(); if (indice >= blocchi.length) stato("fine"); return; }
+    const el = blocchi[indice];
+    el.classList.add("letto");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    stato(`${indice + 1}/${blocchi.length}`);
+    const frasi = spezza(testoDi(el));
+    const mioGiro = ++giro;
+    frasi.forEach((f, k) => {
+      const u = new SpeechSynthesisUtterance(f);
+      u.lang = "it-IT";
+      u.rate = parseFloat($("#velocita").value);
+      const v = voci[$("#voce").value]; if (v) u.voice = v;
+      if (k === frasi.length - 1) u.onend = () => { if (attivo && !inPausa && giro === mioGiro) { indice++; leggiBlocco(); } };
+      sintesi.speak(u);
+    });
+  }
+
+  function stato(t) { $("#stato-audio").textContent = t; }
+  function bottone() { $("#b-ascolta").textContent = attivo && !inPausa ? "⏸ Pausa" : "▶ Ascolta"; }
+
+  function ascolta() {
+    if (!sintesi) { alert("Questo browser non sa leggere ad alta voce. Prova con Chrome, Edge o Safari."); return; }
+    if (attivo && !inPausa) { inPausa = true; annulla(); bottone(); stato("in pausa"); return; }
+    if (attivo && inPausa) { inPausa = false; bottone(); leggiBlocco(); return; }
+    attivo = true; inPausa = false; document.body.classList.add("ascolto"); bottone(); leggiBlocco();
+  }
+  function fermaAudio() {
+    attivo = false; inPausa = false;
+    annulla();
+    document.body.classList.remove("ascolto");
+    $$(".letto", contenuto).forEach(x => x.classList.remove("letto"));
+    bottone(); stato("");
+  }
+  function salta(d) {
+    indice = Math.max(0, Math.min(blocchi.length - 1, indice + d));
+    if (attivo) { inPausa = false; annulla(); bottone(); setTimeout(leggiBlocco, 60); }
+  }
+
+  /* ---------- eventi ---------- */
+  $("#b-ascolta").addEventListener("click", ascolta);
+  $("#b-stop").addEventListener("click", () => { fermaAudio(); indice = 0; });
+  $("#b-avanti").addEventListener("click", () => salta(1));
+  $("#b-indietro").addEventListener("click", () => salta(-1));
+  $("#velocita").value = String(leggiMem("velocita", "1"));
+  $("#velocita").addEventListener("change", e => { scriviMem("velocita", e.target.value); if (attivo && !inPausa) { annulla(); setTimeout(leggiBlocco, 60); } });
+  $("#voce").addEventListener("change", e => { const v = voci[e.target.value]; if (v) scriviMem("voce", v.name); });
+  contenuto.addEventListener("click", e => {   // durante l'ascolto, un clic su un paragrafo riparte da lì
+    if (!attivo || e.target.closest("a, button, summary, pre")) return;
+    const el = e.target.closest("[data-leggi]");
+    if (el) { indice = parseInt(el.dataset.leggi, 10); inPausa = false; annulla(); bottone(); setTimeout(leggiBlocco, 60); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input, select, textarea")) return;
+    if (e.key === "a" || e.key === "A") ascolta();
+    if (e.key === "Escape") fermaAudio();
+  });
+  const DIM = ["", "grande", "grandissimo"]; let dim = leggiMem("dimensione", 0);
+  const applicaDim = () => { DIM.forEach(c => c && document.body.classList.remove(c)); if (DIM[dim]) document.body.classList.add(DIM[dim]); };
+  applicaDim();
+  $("#b-carattere").addEventListener("click", () => { dim = (dim + 1) % DIM.length; scriviMem("dimensione", dim); applicaDim(); });
+  $("#apri-indice").addEventListener("click", () => document.body.classList.toggle("indice-aperto"));
+  const misuraBarra = () => document.documentElement.style.setProperty("--alto-barra", $("#barra").offsetHeight + "px");
+  $("#b-impostazioni").addEventListener("click", () => { document.body.classList.toggle("imp-aperte"); misuraBarra(); });
+  window.addEventListener("resize", misuraBarra); misuraBarra();
+  window.addEventListener("hashchange", mostra);
+  if (sintesi) { scegliVoce(); sintesi.onvoiceschanged = scegliVoce; }
+  else { $("#audio").innerHTML = '<span class="avviso">Lettura ad alta voce non disponibile in questo browser</span>'; }
+
+  costruisciLato();
+  mostra();
+})();
+</script>
+</body>
+</html>

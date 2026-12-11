@@ -1,0 +1,12 @@
+﻿ID_ERRORE,LIVELLO,TESTIMONE,SEGMENTO,TIPO_ERRORE,FORMA_AI,CORREZIONE_UMANA,ESITO,MODELLO
+A-001,A,BCP 2 Qq A 31,"Frontespizio, r.8",confusione_grafica,Scritta di,Scritta da,stabilizzato,Claude
+A-002,A,BCP 2 Qq A 31,"Frontespizio, rr.8,14",maiuscola_minuscola_errata,francesca; francesco,Francesca; Francesco,ricorrente,Claude
+A-003,A,BCP 2 Qq A 31,"Frontespizio, rr.11-12,14-15,16-17",confusione_grafica,Iesu,Gesù,ricorrente,Claude
+A-004,A,BCP 2 Qq A 31,"Frontespizio, r.14",confusione_grafica,Biata,Aiata,stabilizzato,Claude
+A-005,A,BCP 2 Qq A 31,"Frontespizio, rr.12-13",stratificazione_genetica,da quello che (senza segnalazione),"da ‹corr. su «di», -a su -i› quello che",non_delegabile,Claude
+A-006,A,BCP 2 Qq A 31,"c.1r, r.11",confusione_grafica,15 (di Maggio),15 ‹o 13?› di Maggio,non_delegabile,Claude
+A-007,A,BCP 2 Qq A 31,"c.1r, r.13",stratificazione_genetica,1534 (senza segnalazione),1534 ‹4 corr. su cifra illeggibile›,non_delegabile,Claude
+B-001,B,BCP 2 Qq A 31,"Frontespizio, r.5",normalizzazione_indebita,Concezione,Concettione,stabilizzato,Claude
+B-002,B,BCP 2 Qq A 31,"Frontespizio, rr.10,12",normalizzazione_indebita,"e / ed (ed emendata, e ampliata)","et (et emendata, et ampliata)",stabilizzato,Claude
+A-008,A,BCP 2 Qq A 31,"Frontespizio, rr.8,14",maiuscola_minuscola_errata,francesca; francesco,Francesca; Francesco,ricorrente,Gemini
+PROVA-01,C,BCP 2 Qq A 31,"c.1v, r.2",grafia_errata,Gesu,Gesù,,Claude

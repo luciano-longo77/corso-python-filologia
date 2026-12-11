@@ -9,6 +9,11 @@ QUI = Path(__file__).parent
 
 # ---------------------------------------------------------------- G1
 
+def test_g1_saluto(es):
+    assert es.saluto("Teresa") == "Ciao, Teresa!"
+    assert es.saluto("Anna La Longa") == "Ciao, Anna La Longa!"
+
+
 def test_g1_versione_ok(es):
     assert es.versione_ok((3, 12, 1)) is True
     assert es.versione_ok((3, 11, 0)) is True
@@ -22,7 +27,7 @@ def test_g1_la_mia_versione_basta(es):
 
 def test_g1_versione_testo(es):
     assert es.versione_testo((3, 12, 1)) == "3.12.1"
-    assert es.versione_testo((3, 11)) == "3.11"
+    assert es.versione_testo((3, 9, 18)) == "3.9.18"
 
 
 # ---------------------------------------------------------------- G2
@@ -37,6 +42,20 @@ Pytest
 """
 
 
+def test_g2_pulisci_riga(es):
+    assert es.pulisci_riga("lxml==6.1.3   # fissata") == "lxml==6.1.3"
+    assert es.pulisci_riga("  numpy>=1.24\n") == "numpy>=1.24"
+    assert es.pulisci_riga("# solo commento") == ""
+    assert es.pulisci_riga("") == ""
+
+
+def test_g2_separa(es):
+    assert es.separa("lxml==6.1.3") == ("lxml", "==6.1.3")
+    assert es.separa("numpy>=1.24") == ("numpy", ">=1.24")
+    assert es.separa("Pytest") == ("pytest", "")
+    assert es.separa("OpenPyXL==3.1.5") == ("openpyxl", "==3.1.5")
+
+
 def test_g2_leggi_requisiti(es):
     assert es.leggi_requisiti(REQ) == {"lxml": "==6.1.3", "numpy": ">=1.24", "pytest": ""}
 
@@ -44,11 +63,6 @@ def test_g2_leggi_requisiti(es):
 def test_g2_leggi_requisiti_vuoto(es):
     assert es.leggi_requisiti("") == {}
     assert es.leggi_requisiti("# solo commenti\n\n") == {}
-
-
-def test_g2_fissati(es):
-    req = {"numpy": ">=1.24", "lxml": "==6.1.3", "attrs": "==23.1", "pytest": ""}
-    assert es.fissati(req) == ["attrs", "lxml"]
 
 
 # ---------------------------------------------------------------- G3
@@ -93,9 +107,10 @@ def test_g4_nome_modulo(es):
     assert es.nome_modulo("tools/impact_index.py") == "impact_index"
 
 
-def test_g4_script_python(es):
-    percorsi = ["tools/b.py", "README.md", "tools/a.py", "tools/b.py", "schema/x.rng"]
-    assert es.script_python(percorsi) == ["tools/a.py", "tools/b.py"]
+def test_g4_e_script_python(es):
+    assert es.e_script_python("tools/impact_index.py") is True
+    assert es.e_script_python("README.md") is False
+    assert es.e_script_python("schema/tei_all.rng") is False
 
 
 # ---------------------------------------------------------------- G5

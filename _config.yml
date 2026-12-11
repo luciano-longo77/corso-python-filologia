@@ -1,0 +1,12 @@
+# Configurazione di GitHub Pages.
+# Il sito del corso è il solo index.html: le lezioni sono già dentro quel file.
+# Escludere i Markdown evita che GitHub provi a elaborarli (alcuni contengono ${{ }}
+# dei workflow, che interromperebbero la pubblicazione).
+exclude:
+  - moduli
+  - strumenti
+  - README.md
+  - DIARIO.md
+  - conftest.py
+  - pyproject.toml
+  - requirements.txt

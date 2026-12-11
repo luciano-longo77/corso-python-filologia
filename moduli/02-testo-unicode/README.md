@@ -1,94 +1,57 @@
 # Settimana 3 · Testo e Unicode
 
-**Obiettivo:** a fine settimana so perché due stringhe che sembrano uguali possono
-essere diverse, so leggere un file con o senza BOM e so scrivere e leggere le
-espressioni regolari delle mie guardie. Per un filologo è il modulo più
-importante dopo lxml: accenti, apostrofi tipografici e spazi spuri sono
-ovunque nei miei testi.
+Questa settimana impari a guardare **sotto** il testo: perché due parole
+identiche a schermo possono essere diverse per Python, che cosa c'è davvero in
+un file, come si cercano e si estraggono forme di testo con le espressioni
+regolari. Per un filologo è il modulo più importante dopo lxml: accenti composti
+e scomposti, apostrofi dritti e tipografici, spazi non separabili e il BOM dei
+file di Excel sono ovunque nei tuoi testi.
 
-```bash
-pytest moduli/02-testo-unicode -k g1
-```
+**Alla fine della settimana saprai:**
+- che cos'è un *code point*, e la differenza fra le forme NFC e NFD;
+- la differenza fra testo e byte, che cosa sono le codifiche e il BOM, e perché
+  `xlsx_to_csv.py` usa `utf-8-sig`;
+- riconoscere spazi speciali, caratteri invisibili e diacritici, e
+  trattarli con `unicodedata`;
+- cercare, contare, sostituire ed estrarre con il modulo `re`;
+- leggere dall'inizio alla fine `CLAUSE`, l'espressione regolare della guardia
+  dei commenti del Castello.
 
----
+## Le lezioni
 
-## G1 · Code point, NFC e NFD
+| Giorno | Lezione | Esercizi |
+|---|---|---|
+| 1 | [Caratteri e code point: NFC e NFD](giorno-1.md) | `punti_di_codice`, `scheda`, `e_nfc`, `testi_non_nfc` |
+| 2 | [Byte, codifiche e BOM](giorno-2.md) | `ha_bom`, `decodifica`, `misure`, `intestazioni` |
+| 3 | [Spazi, lettere e diacritici](giorno-3.md) | `ha_spazio_spurio`, `saldato_a_parola`, `senza_diacritici`, `caratteri_sospetti` |
+| 4 | [Espressioni regolari per cercare](giorno-4.md) | `sigle`, `conta_cioe`, `conta_s_intende`, `concordanza` |
+| 5 | [Espressioni regolari per sostituire e leggere strutture](giorno-5.md) | `normalizza_confronto`, `leggi_clausola`, `espandi` |
 
-**Lettura (15').**
-- Una stringa Python è una sequenza di *code point* Unicode. `ord("è")` → 232,
-  `chr(232)` → `"è"`, `f"U+{ord('è'):04X}"` → `"U+00E8"`.
-- La stessa «è» si può scrivere in due modi: un code point solo (U+00E8, forma
-  **NFC**) oppure «e» + accento combinante (U+0065 U+0300, forma **NFD**).
-  A schermo sono identiche, per Python no: `len()` dà 1 e 2, `==` dà `False`.
-- `unicodedata.normalize("NFC", s)` porta tutto alla forma composta.
-- Prova nel REPL: `import unicodedata; unicodedata.name("̀")`.
+## Il codice che leggerai
 
-**Nei miei repo.** Tutta
-[guardia_nfc.py](https://github.com/luciano-longo77/castello-dell-anima-edizione/blob/main/.github/workflows/guardia_nfc.py)
-(17 righe) esiste per questo. Nota che apre i file con `open(f).read()` senza
-`with`: funziona, ma lascia il file aperto. Nell'esercizio lo evitiamo.
+| Giorno | File | Righe |
+|---|---|---|
+| 1 | [guardia_nfc.py](https://github.com/luciano-longo77/castello-dell-anima-edizione/blob/main/.github/workflows/guardia_nfc.py) | 1-17 |
+| 2 | [xlsx_to_csv.py](https://github.com/luciano-longo77/AI-assisted-transcription-protocol/blob/main/Archive/scripts/xlsx_to_csv.py) | 88-97 |
+| 3 | [whitespace_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/scripts/whitespace_guard.py) | 47-67 |
+| 4 | [migrate.py](https://github.com/luciano-longo77/bertolucci-scartafacci-TEI-edition/blob/main/build/migrate.py), [conteggi_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/tools/conteggi_guard.py) | 41 e 166-175; 98-106 |
+| 5 | [verifica_specimen.py](https://github.com/luciano-longo77/bertolucci-scartafacci-TEI-edition/blob/main/build/verifica_specimen.py), [commenti_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/scripts/commenti_guard.py) | 35-38; 30-36 e 72-87 |
 
-**Esercizi (35').** `punti_di_codice`, `e_nfc`, `testi_non_nfc`.
+## Come si lavora
 
-## G2 · Byte, codifiche e BOM
+1. Leggi la lezione del giorno **provando gli esempi** nell'interprete. Gli
+   esempi di questa settimana contengono caratteri che a occhio non si
+   distinguono: scrivili come sono scritti (per esempio `"e\u0300"`), non
+   ricopiarli «a vista».
+2. Scrivi gli esercizi in [`esercizi.py`](esercizi.py), al posto delle righe
+   `raise NotImplementedError("tocca a te")`.
+3. Lancia i test del giorno, per esempio per il giorno 2:
 
-**Lettura (15').**
-- Sul disco ci sono byte, non caratteri. `"è".encode("utf-8")` → `b'\xc3\xa8'`
-  (2 byte); `b'\xc3\xa8'.decode("utf-8")` → `"è"`.
-- Il **BOM** è una marca di tre byte (`EF BB BF`) che Excel e alcuni editor
-  mettono all'inizio dei file UTF-8. La codifica `"utf-8-sig"` lo toglie in
-  lettura e lo scrive in scrittura.
-- Perché `xlsx_to_csv.py` scrive i CSV in `utf-8-sig`: così Excel li apre con gli
-  accenti giusti.
+   ```bash
+   pytest moduli/02-testo-unicode -k g2
+   ```
 
-**Esercizi (35').** `ha_bom`, `decodifica`, `misure`.
-
-## G3 · Spazi, lettere e diacritici
-
-**Lettura (15').**
-- `str.isalpha()` vale anche per le lettere accentate; `str.isspace()` riconosce
-  anche lo spazio non separabile (U+00A0) e il tab.
-- `strip()` senza argomenti toglie ogni tipo di spazio, compresi i ritorni a capo.
-- Per togliere i diacritici: NFD, poi si scartano i caratteri la cui
-  `unicodedata.category()` è `"Mn"` (segno combinante).
-
-**Nei miei repo.**
-[whitespace_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/scripts/whitespace_guard.py)
-(righe 47–67): `has_ws` e `intra_word` decidono se uno spazio dentro
-`<subst>` spezza una parola.
-
-**Esercizi (35').** `ha_spazio_spurio`, `saldato_a_parola`, `senza_diacritici`.
-
-## G4 · Espressioni regolari: cercare
-
-**Lettura (15').**
-- `re.search`, `re.findall`, `re.finditer`; `re.compile` per riusare un'espressione.
-- Le stringhe «raw» `r"..."`: senza di esse `\b` diventa un carattere di controllo.
-- I mattoni: `\b` (confine di parola), `\d`, `\s`, `[abc]`, `+`, `*`, `?`, `{2,3}`,
-  gruppi `( )`, alternative `|`, il flag `re.I`.
-- Un buon banco di prova: [regex101.com](https://regex101.com) con il sapore Python.
-
-**Nei miei repo.** `SIGLA_RE` in
-[migrate.py](https://github.com/luciano-longo77/bertolucci-scartafacci-TEI-edition/blob/main/build/migrate.py)
-(riga 41) e i conteggi lessicali in
-[conteggi_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/tools/conteggi_guard.py)
-(righe 95–106), che accettano sia l'apostrofo dritto sia quello tipografico.
-
-**Esercizi (35').** `sigle`, `conta_cioe`, `conta_s_intende`.
-
-## G5 · Espressioni regolari: sostituire e leggere strutture
-
-**Lettura (15').**
-- `re.sub(modello, sostituzione, testo)`, anche con una funzione come sostituzione.
-- I gruppi con nome `(?P<nome>...)` e `match.groupdict()`.
-- Gruppi che non catturano `(?: )`: servono a raggruppare senza memorizzare.
-
-**Nei miei repo.** `norm` in
-[verifica_specimen.py](https://github.com/luciano-longo77/bertolucci-scartafacci-TEI-edition/blob/main/build/verifica_specimen.py)
-(righe 35–38) e la clausola `CLAUSE` in
-[commenti_guard.py](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/scripts/commenti_guard.py)
-(righe 30–36): un'espressione regolare grande, costruita a pezzi.
-
-**Esercizi (35').** `normalizza_confronto`, `leggi_clausola`, `espandi`.
-
-**Ripasso (10').** Rileggi `CLAUSE` e scrivi a parole, nel diario, che cosa accetta.
+4. Ogni esercizio ha suggerimenti nascosti nella lezione: aprili solo se sei
+   bloccato. Le soluzioni complete sono in [`soluzioni.py`](soluzioni.py), da
+   guardare dopo aver finito o dopo 20 minuti bloccato.
+5. Scrivi una riga in [`DIARIO.md`](../../DIARIO.md).

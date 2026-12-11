@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schema RelaxNG di prova: descrive solo gli elementi dei file del corso. -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         ns="http://www.tei-c.org/ns/1.0">
+  <start>
+    <element name="TEI">
+      <optional><attribute name="xml:lang"/></optional>
+      <element name="teiHeader"><ref name="qualsiasi"/></element>
+      <element name="text">
+        <element name="body"><oneOrMore><ref name="div"/></oneOrMore></element>
+        <optional>
+          <element name="back"><oneOrMore><ref name="div"/></oneOrMore></element>
+        </optional>
+      </element>
+    </element>
+  </start>
+
+  <!-- il teiHeader non si controlla: qualsiasi elemento, attributo o testo -->
+  <define name="qualsiasi">
+    <zeroOrMore>
+      <choice>
+        <element><anyName/><zeroOrMore><attribute><anyName/></attribute></zeroOrMore><ref name="qualsiasi"/></element>
+        <text/>
+      </choice>
+    </zeroOrMore>
+  </define>
+
+  <define name="div">
+    <element name="div">
+      <optional><attribute name="type"/></optional>
+      <optional><attribute name="n"/></optional>
+      <optional><attribute name="xml:id"/></optional>
+      <zeroOrMore><choice><ref name="pb"/><ref name="p"/><ref name="note"/></choice></zeroOrMore>
+    </element>
+  </define>
+
+  <define name="p">
+    <element name="p">
+      <mixed><zeroOrMore><choice><ref name="seg"/><ref name="pb"/></choice></zeroOrMore></mixed>
+    </element>
+  </define>
+
+  <!-- ogni seg deve avere un xml:id -->
+  <define name="seg">
+    <element name="seg">
+      <attribute name="xml:id"/>
+      <optional><attribute name="ana"/></optional>
+      <optional><attribute name="corresp"/></optional>
+      <mixed><zeroOrMore><choice><ref name="app"/><ref name="subst"/><ref name="pb"/></choice></zeroOrMore></mixed>
+    </element>
+  </define>
+
+  <define name="app">
+    <element name="app">
+      <optional>
+        <element name="lem">
+          <attribute name="wit"/>
+          <mixed><zeroOrMore><ref name="subst"/></zeroOrMore></mixed>
+        </element>
+      </optional>
+      <oneOrMore>
+        <element name="rdg">
+          <attribute name="wit"/>
+          <mixed><zeroOrMore><ref name="subst"/></zeroOrMore></mixed>
+        </element>
+      </oneOrMore>
+    </element>
+  </define>
+
+  <define name="subst">
+    <element name="subst">
+      <oneOrMore>
+        <choice>
+          <element name="del"><ref name="attributi"/><text/></element>
+          <element name="add"><ref name="attributi"/><text/></element>
+        </choice>
+      </oneOrMore>
+    </element>
+  </define>
+
+  <define name="attributi">
+    <zeroOrMore><attribute><anyName/></attribute></zeroOrMore>
+  </define>
+
+  <define name="pb">
+    <element name="pb"><attribute name="n"/><empty/></element>
+  </define>
+
+  <define name="note">
+    <element name="note">
+      <optional><attribute name="xml:id"/></optional>
+      <optional><attribute name="target"/></optional>
+      <text/>
+    </element>
+  </define>
+</grammar>
