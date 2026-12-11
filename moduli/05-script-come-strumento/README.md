@@ -1,48 +1,61 @@
 # Settimana 6 · Lo script come strumento
 
-**Obiettivo:** a fine settimana scrivo script che si usano come strumenti veri:
-con un `--help`, opzioni chiare, messaggi utili e codici d'uscita corretti.
+Questa settimana gli script diventano strumenti veri: con un `--help`, opzioni
+chiare, messaggi utili e codici d'uscita corretti. Il materiale di lavoro è una
+guardia TEI che controlla i `<seg>`, costruita un pezzo al giorno, e accanto le
+tue guardie, `xlsx_to_csv.py` e la riga di comando di `manink`.
 
-> Esercizi e test di questo modulo si preparano la settimana prima di cominciarlo.
+**Alla fine della settimana saprai:**
+- dare a uno script un'interfaccia con `argparse`: argomenti posizionali,
+  opzioni, interruttori, tipi, `--help` e `--version`;
+- costruire uno strumento con sottocomandi, come `git` e `manink`;
+- usare i codici d'uscita 0/1/2, separare stdout e stderr, e scrivere
+  annotazioni `::error file=...,line=...::` per GitHub Actions;
+- scrivere una guardia che raccoglie tutti i problemi prima di uscire;
+- gestire le eccezioni con precisione (`try`/`except`, `raise ValueError`,
+  `from e`), senza traceback per i problemi previsti;
+- provare uno strumento lanciandolo come processo separato.
 
-## G1 · `argparse`
+## Le lezioni
 
-**Lettura.** Argomenti posizionali, opzioni, `store_true`, `default`, `nargs="*"`,
-`type=Path`; la docstring usata come descrizione
-([xlsx_to_csv.py](https://github.com/luciano-longo77/AI-assisted-transcription-protocol/blob/main/Archive/scripts/xlsx_to_csv.py), righe 67–71).
-Molte guardie leggono invece `sys.argv` a mano: confronto.
+| Giorno | Lezione | Esercizi |
+|---|---|---|
+| 1 | [`argparse`: dare un'interfaccia a uno script](giorno-1.md) | `parser_cooccorrenza`, `costruisci_parser`, `main_conta` |
+| 2 | [Sottocomandi: uno strumento, più azioni](giorno-2.md) | `comando_conta`, `comando_ids`, `parser_tei`, `main_tei` |
+| 3 | [Codici d'uscita, stdout e stderr, il modello «guardia»](giorno-3.md) | `problemi_seg`, `annotazione`, `guardia` |
+| 4 | [Eccezioni: quando qualcosa va storto](giorno-4.md) | `leggi_tei`, `intero_positivo`, `guardia_robusta` |
+| 5 | [Mini-progetto: una guardia che è uno strumento vero](giorno-5.md) | `raccogli_file`, `costruisci_parser_guardia`, `main` |
 
-**Esercizi.** Dare un'interfaccia `argparse` alla funzione di una guardia.
+## I file di prova
 
-## G2 · Sottocomandi
+Nella cartella [`dati/`](dati/) ci sono piccoli file TEI ricavati dal Castello:
 
-**Lettura.** `add_subparsers` in [cli.py](https://github.com/luciano-longo77/manink-manoscritti/blob/main/src/manink/cli.py) (righe 111–140):
-`manink analizza`, `manink valuta`, `manink parametri`. Perché gli import pesanti
-stanno dentro le funzioni (`_analizza`).
+| File | Che cosa contiene |
+|---|---|
+| `buono.xml` | tre `<seg>` corretti |
+| `rotto.xml` | un `<seg>` senza `xml:id` (riga 14) e un token `@ana` senza `#` (riga 15) |
+| `malformato.xml` | un XML non ben formato |
+| `non_tei.xml` | un XML ben formato che non è TEI |
+| `corpus/` | due capitoli corretti e un file di testo da ignorare |
 
-**Esercizi.** Uno strumento `tei` con due sottocomandi: `conta` e `verifica`.
+## Come si lavora
 
-## G3 · Codici d'uscita, stdout e stderr
+1. Leggi la lezione del giorno **provando gli esempi** nel terminale o
+   nell'interprete. Per gli esempi che leggono `dati/`, lavora dalla cartella
+   del modulo: `cd moduli/05-script-come-strumento`.
+2. Scrivi gli esercizi in [`esercizi.py`](esercizi.py), al posto delle righe
+   `raise NotImplementedError("tocca a te")`.
+3. Lancia i test del giorno, per esempio per il giorno 3:
 
-**Lettura.** 0 = tutto bene, 1 = problemi trovati, 2 = uso sbagliato; `sys.exit`
-con un numero o con un messaggio; i risultati su stdout, i messaggi su stderr;
-le annotazioni `::error::` che GitHub mostra in rosso.
+   ```bash
+   pytest moduli/05-script-come-strumento -k g3
+   ```
 
-**Esercizi.** Il modello «guardia»: raccogliere tutti gli errori, stamparli,
-uscire con 1 solo alla fine.
+   Molti test di questa settimana lanciano il tuo codice come un programma
+   separato e controllano il codice d'uscita, stdout e stderr, come farebbe
+   GitHub Actions.
 
-## G4 · Eccezioni
-
-**Lettura.** `try`/`except` su eccezioni precise (`etree.XMLSyntaxError`,
-`FileNotFoundError`, `KeyError`), `raise ValueError` con un messaggio chiaro,
-perché `except Exception` va usato con cautela. Esempi: `migra` in
-[migrate.py](https://github.com/luciano-longo77/bertolucci-scartafacci-TEI-edition/blob/main/build/migrate.py) e `_applica` in
-[parametri.py](https://github.com/luciano-longo77/manink-manoscritti/blob/main/src/manink/parametri.py).
-
-**Esercizi.** Rendere una guardia robusta a un file mancante e a un XML non ben formato.
-
-## G5 · Mini-progetto
-
-Riscrivere la guardia scritta nel modulo 04 come strumento completo: `--help`,
-più file in ingresso, `--quiet`, codici d'uscita, test che la lanciano con
-`subprocess` come nel modulo 00.
+4. Ogni esercizio ha suggerimenti nascosti nella lezione: aprili solo se sei
+   bloccato. Le soluzioni complete sono in [`soluzioni.py`](soluzioni.py), da
+   guardare dopo aver finito o dopo 20 minuti bloccato.
+5. Scrivi una riga in [`DIARIO.md`](../../DIARIO.md).

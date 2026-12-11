@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>File di prova con errori</title></titleStmt>
+      <publicationStmt><p>Solo per il corso.</p></publicationStmt>
+      <sourceDesc><p>Rovinato apposta.</p></sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>
+        <seg xml:id="s1" ana="#func-esortazione">Entra, anima mia,</seg>
+        <seg ana="#func-descrizione">nel castello interiore</seg>
+        <seg xml:id="s3" ana="#func-lode impact-alto">dove abita il Signore.</seg>
+      </p>
+    </body>
+  </text>
+</TEI>

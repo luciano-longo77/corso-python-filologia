@@ -1,0 +1,55 @@
+# Lancia tutte le guardie del repository e allega un rapporto in Markdown.
+# Completa gli otto spazi segnati con tre trattini bassi: le istruzioni sono
+# nella lezione del giorno 5.
+# Attenzione al rientro: solo spazi, mai tabulazioni.
+name: Guardie
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tei/**"
+      - "guardie/**"
+      - "strumenti/lancia_guardie.py"
+      - ".github/workflows/guardie.yml"
+  ___
+
+permissions:
+  contents: read
+
+jobs:
+  guardie:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Prepara Python
+        uses: ___
+        with:
+          python-version: ___
+          cache: pip
+
+      - name: Installa le dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Installa xmllint
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils
+
+      - name: Buona formazione dei testi (qui ci si ferma al primo errore)
+        run: xmllint --noout tei/*.xml
+
+      - name: Lancia tutte le guardie
+        run: ___
+
+      - name: Mostra il rapporto nella pagina dell'esecuzione
+        ___
+        run: cat rapporto.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Allega il rapporto
+        if: always()
+        uses: ___
+        with:
+          name: ___
+          path: ___
+          if-no-files-found: warn

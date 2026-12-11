@@ -1,0 +1,12 @@
+# Parametri della guardia @ana (settimana 8, giorni 4 e 5).
+# Le chiavi assenti mantengono il valore predefinito scritto nelle dataclass.
+
+testo = "tei/text/castello-anima-teiText.xml"
+
+[ana]
+assi = ["operation"]       # per ora si controlla solo l'asse operation
+salta_senza_ana = true     # i seg non ancora codificati non si segnalano
+
+[uscita]
+livello = "warning"        # error | warning: warning non fa fallire la CI
+senza_id = "?"

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text>
+    <body>
+      <p><seg xml:id="c1-s1" ana="#func-esortazione">Prima dimora.</seg><seg xml:id="c1-s2">Seconda frase.</seg></p>
+    </body>
+  </text>
+</TEI>

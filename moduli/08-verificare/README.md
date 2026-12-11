@@ -1,40 +1,61 @@
 # Settimana 9 · Verificare il codice
 
-**Obiettivo:** a fine settimana so scrivere i test che mi dicono se una guardia,
-un generatore o una modifica fatta con l'AI funzionano ancora. È il modulo che
-mi permette di accettare codice scritto da altri (o dall'AI) con fiducia.
+Questa settimana impari a scrivere i test che ti dicono se una guardia, un
+generatore o una modifica fatta con l'AI funzionano davvero, e se continuano a
+funzionare. È il modulo che ti permette di accettare con fiducia il codice
+scritto da altri, AI compresa.
 
-> Esercizi e test di questo modulo si preparano la settimana prima di cominciarlo.
+**Alla fine della settimana saprai:**
+- scrivere test con pytest: `assert`, `parametrize`, le opzioni `-k`, `-x`, `-v`;
+- preparare i test con le fixture, `tmp_path` e un `conftest.py`, e controllare
+  gli errori attesi con `pytest.raises`;
+- costruire dati sintetici di cui conosci la risposta giusta, e per ogni regola
+  di una guardia TEI un XML minimo buono e uno rotto;
+- scrivere un test di regressione contro un file di riferimento, e leggere la
+  batteria di mutazioni del Castello;
+- rivedere una funzione scritta dall'AI con una lista di controllo in sette punti.
 
-## G1 · pytest
+## Le lezioni
 
-**Lettura.** Test come funzioni `test_*`, `assert`, `pytest -k`, `-x`, `-v`;
-`@pytest.mark.parametrize` (già usato nel modulo 01). I test di
-[manink](https://github.com/luciano-longo77/manink-manoscritti/blob/main/tests/).
+| Giorno | Lezione | Esercizi |
+|---|---|---|
+| 1 | [pytest: il test come affermazione verificabile](giorno-1.md) | `verifica_puntatori`, `casi_banda` |
+| 2 | [Fixture, file temporanei ed errori attesi](giorno-2.md) | `scrivi_file`, `verifica_leggi_sigle` |
+| 3 | [Dati sintetici e test per le guardie TEI](giorno-3.md) | `tei_minimo`, `verifica_guardia_ws`, `verifica_guardia_nfc` |
+| 4 | [Test di regressione](giorno-4.md) | `togli_attributo`, `differenze`, `verifica_elenco` |
+| 5 | [Rivedere il codice scritto dall'AI](giorno-5.md) | `verifica_sigle_testimoni`, `normalizza_lemma`, `verifica_normalizza_lemma` |
 
-## G2 · Fixture e file temporanei
+## Come si lavora
 
-**Lettura.** `tmp_path`, `conftest.py` (quello di questo corso e
-[quello di manink](https://github.com/luciano-longo77/manink-manoscritti/blob/main/tests/conftest.py)), fixture che restituiscono un albero
-TEI pronto.
+1. Leggi la lezione del giorno **provando gli esempi**. Per le prove con pytest
+   la lezione del giorno 1 ti fa creare una cartella a parte, `~/prove-pytest`.
+2. Scrivi gli esercizi in [`esercizi.py`](esercizi.py), al posto delle righe
+   `raise NotImplementedError("tocca a te")`.
+3. Lancia i test del giorno, per esempio per il giorno 2:
 
-## G3 · Dati di prova
+   ```bash
+   pytest moduli/08-verificare -k g2
+   ```
 
-**Lettura.** [sintetico.py](https://github.com/luciano-longo77/manink-manoscritti/blob/main/tests/sintetico.py): generare dati finti di cui
-si conosce la risposta giusta. Per le guardie: un XML minimo corretto e un XML
-minimo rotto per ogni regola.
+4. Suggerimenti nascosti nella lezione; soluzioni complete in
+   [`soluzioni.py`](soluzioni.py), da guardare dopo aver finito o dopo 20
+   minuti bloccato.
+5. Scrivi una riga in [`DIARIO.md`](../../DIARIO.md).
 
-**Esercizi.** I test di due guardie vere, `whitespace_guard` e `guardia_nfc`.
+## Gli esercizi di questa settimana sono test
 
-## G4 · Test di regressione
+Quasi tutti gli esercizi si chiamano `verifica_...`: non scrivi una funzione,
+scrivi **il test** di una funzione, che ricevi come argomento `f`. I test del
+corso lanciano il tuo test due volte:
 
-**Lettura.** [run_regression.py](https://github.com/luciano-longo77/castello-dell-anima-edizione/blob/main/Micro-commits/MC-1/tests/run_regression.py):
-confrontare l'output di oggi con un output di riferimento salvato. Quando
-aggiornare il riferimento, e come accorgersi di averlo aggiornato per sbaglio.
+- con la **versione giusta** della funzione: il tuo test deve passare;
+- con alcune **versioni sbagliate** (errori tipici, molti dei quali sono
+  errori dell'AI): il tuo test deve diventare rosso con ciascuna.
 
-## G5 · Rivedere codice scritto dall'AI
+Le versioni giusta e sbagliate sono in [`bersagli.py`](bersagli.py). Scrivi i
+tuoi test partendo dalla docstring, senza aprirlo: se una versione sbagliata
+sopravvive, il messaggio di pytest ti dice quale errore il tuo test non vede.
+La spiegazione completa è nel paragrafo 9 della [lezione del giorno 1](giorno-1.md).
 
-**Lettura e pratica.** Una lista di controllo: che cosa fa davvero rispetto a
-quello che dice la docstring; casi limite (file vuoto, `None`, NFD, namespace
-assente); test prima di accettare la modifica; `ruff check`. Applicarla a un
-diff recente di uno dei miei repo.
+Il file [`dati/elenco_atteso.txt`](dati/elenco_atteso.txt) è il riferimento del
+test di regressione del giorno 4: non modificarlo.

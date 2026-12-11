@@ -1,0 +1,5 @@
+# Un errore di battitura: la chiave giusta è "assi", non "assi_obbligatori".
+# Senza un controllo, il parametro verrebbe ignorato in silenzio.
+
+[ana]
+assi_obbligatori = ["operation", "impact"]

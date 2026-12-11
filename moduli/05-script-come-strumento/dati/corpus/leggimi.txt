@@ -1,0 +1,1 @@
+Questo file non e' XML: la guardia, quando riceve la cartella, deve ignorarlo.

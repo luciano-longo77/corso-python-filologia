@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Il Castello dell'anima, file di prova</title></titleStmt>
+      <publicationStmt><p>Solo per il corso.</p></publicationStmt>
+      <sourceDesc><p>Ricavato a mano.</p></sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>
+        <seg xml:id="s1" ana="#func-esortazione #impact-alto">Entra, anima mia,</seg>
+        <seg xml:id="s2" ana="#func-descrizione">nel castello interiore</seg>
+        <seg xml:id="s3">dove abita il Signore.</seg>
+      </p>
+    </body>
+  </text>
+</TEI>

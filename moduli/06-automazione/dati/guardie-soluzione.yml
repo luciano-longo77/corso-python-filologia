@@ -1,0 +1,53 @@
+# Lancia tutte le guardie del repository e allega un rapporto in Markdown.
+# Versione completa di guardie.yml: guardala solo dopo aver finito.
+name: Guardie
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tei/**"
+      - "guardie/**"
+      - "strumenti/lancia_guardie.py"
+      - ".github/workflows/guardie.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guardie:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Prepara Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installa le dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Installa xmllint
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-utils
+
+      - name: Buona formazione dei testi (qui ci si ferma al primo errore)
+        run: xmllint --noout tei/*.xml
+
+      - name: Lancia tutte le guardie
+        run: python3 strumenti/lancia_guardie.py guardie tei -o rapporto.md
+
+      - name: Mostra il rapporto nella pagina dell'esecuzione
+        if: always()
+        run: cat rapporto.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Allega il rapporto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapporto-guardie
+          path: rapporto.md
+          if-no-files-found: warn

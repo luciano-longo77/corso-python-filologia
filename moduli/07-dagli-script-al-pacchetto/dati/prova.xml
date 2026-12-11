@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Prova per la settimana 8</title></titleStmt>
+      <publicationStmt><p>Solo per esercizio.</p></publicationStmt>
+      <sourceDesc><p>Costruito a mano sul modello del Castello dell'anima.</p></sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div xml:id="cap1">
+        <head>Capitolo primo</head>
+        <pb n="1r"/>
+        <p>
+          <!-- s1 ha entrambi gli assi -->
+          <seg xml:id="s1" ana="#operation-precisatio #impact-high">Dico che l'anima
+            <choice><orig>he</orig><reg>è</reg></choice> come un castello</seg>
+          <seg xml:id="s2" ana="#operation-attenuatio">e non s'intende <hi rend="sup">bene</hi></seg>
+          <seg xml:id="s3">senza la grazia</seg>
+          <seg ana="#impact-low">frammento senza identificatore</seg>
+        </p>
+      </div>
+    </body>
+  </text>
+</TEI>
